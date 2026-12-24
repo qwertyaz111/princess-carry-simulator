@@ -393,7 +393,7 @@ function swapAB() {
 
 function createMannequin(color, heightCm, gender, name, role, otherConfig) {
     const group = new THREE.Group();
-    const h = heightCm * 0.01;
+    const h = heightCm * 0.01 / 1.039; // 頭頂（中心0.935h＋頭球半径0.104h＝1.039h）が入力身長に一致するよう、形・比率そのまま全体を縮める
     const bodyMat = new THREE.MeshPhongMaterial({
         color: color,
         transparent: true,
